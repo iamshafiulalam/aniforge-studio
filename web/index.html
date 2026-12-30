@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AniForge — Turn Stories Into Animation.</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Auth Gate -->
+  <div id="authView" class="auth-shell hidden">
+    <div class="auth-card">
+      <div class="brand-row">
+        <svg class="brand-logo" viewBox="0 0 108 108" aria-label="AniForge Logo">
+          <defs>
+            <linearGradient id="afFrame" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#C084FC"/>
+              <stop offset="100%" stop-color="#7C3AED"/>
+            </linearGradient>
+            <linearGradient id="afPlay" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#E9D5FF"/>
+              <stop offset="50%" stop-color="#A855F7"/>
+              <stop offset="100%" stop-color="#7C3AED"/>
+            </linearGradient>
+          </defs>
+          <path d="M34,30h40c4.4,0 8,3.6 8,8v32c0,4.4 -3.6,8 -8,8h-40c-4.4,0 -8,-3.6 -8,-8v-32c0,-4.4 3.6,-8 8,-8z" fill="none" stroke="url(#afFrame)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M47,42.5L69,54L47,65.5Z" fill="url(#afPlay)"/>
+          <path d="M74,23L75.8,27.8L80.5,29.5L75.8,31.2L74,36L72.2,31.2L67.5,29.5L72.2,27.8Z" fill="#38BDF8"/>
+          <path d="M42,81h24a1.5,1.5 0 0 1 0,3h-24a1.5,1.5 0 0 1 0,-3z" fill="#C084FC"/>
+        </svg>
+        <div>
+          <h1>AniForge</h1>
+          <p class="tagline">Turn Stories Into Animation.</p>
+        </div>
+      </div>
+
+      <div class="auth-tabs">
+        <button id="tabLogin" class="active" type="button">Sign In</button>
+        <button id="tabRegister" type="button">Create Account</button>
+      </div>
+
+      <form id="authForm">
+        <div id="nameField" class="field hidden">
+          <label for="authName">Full Name</label>
+          <input id="authName" type="text" placeholder="Your name" autocomplete="name" />
+        </div>
+        <div class="field">
+          <label for="authEmail">Email Address</label>
+          <input id="authEmail" type="email" required placeholder="you@example.com" autocomplete="email" />
+        </div>
+        <div class="field">
+          <label for="authPassword">Password</label>
+          <input id="authPassword" type="password" required minlength="8" placeholder="At least 8 characters" autocomplete="current-password" />
+        </div>
+        <div id="authError" class="alert-error hidden"></div>
+        <button id="authSubmit" class="btn btn-primary btn-block" type="submit">Sign In to Studio</button>
+      </form>
+
+      <div class="auth-footer">
+        <p class="muted small">Created by Shafiul Alam • Stories and voice recordings are stored securely on your AniForge backend with per-user isolation.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Studio App -->
+  <div id="appShell" class="app-shell hidden">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <svg class="brand-logo-sm" viewBox="0 0 108 108" aria-label="AniForge">
+          <path d="M34,30h40c4.4,0 8,3.6 8,8v32c0,4.4 -3.6,8 -8,8h-40c-4.4,0 -8,-3.6 -8,-8v-32c0,-4.4 3.6,-8 8,-8z" fill="none" stroke="#C084FC" stroke-width="4.5"/>
+          <path d="M47,42.5L69,54L47,65.5Z" fill="#9B6BFF"/>
+          <path d="M74,23L75.8,27.8L80.5,29.5L75.8,31.2L74,36L72.2,31.2L67.5,29.5L72.2,27.8Z" fill="#38BDF8"/>
+          <path d="M42,81h24a1.5,1.5 0 0 1 0,3h-24a1.5,1.5 0 0 1 0,-3z" fill="#C084FC"/>
+        </svg>
+        <div>
+          <div class="brand-title">AniForge</div>
+          <div class="brand-sub">Studio v1.0</div>
+        </div>
+      </div>
+
+      <nav class="nav-list">
+        <button data-view="dashboard" class="nav-item active">Dashboard</button>
+        <button data-view="create" class="nav-item">Create Animation</button>
+        <button data-view="projects" class="nav-item">My Projects</button>
+        <button data-view="downloads" class="nav-item">Android App & Help</button>
+        <button data-view="admin" id="navAdmin" class="nav-item hidden">Owner Admin</button>
+      </nav>
+
+      <div class="sidebar-user">
+        <div id="userAvatar" class="avatar">U</div>
+        <div class="user-meta">
+          <div id="userName" class="user-name">User</div>
+          <div id="userRole" class="user-role">Creator</div>
+        </div>
+        <button id="btnLogout" class="btn-icon" title="Sign out">↪</button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <!-- Dashboard -->
+      <section id="view-dashboard" class="view active">
+        <header class="page-head">
+          <div>
+            <h2>Welcome to AniForge</h2>
+            <p class="muted">Enter a story, upload one voice recording, and export a real animated 2D MP4.</p>
+          </div>
+          <button id="btnNewQuick" class="btn btn-primary">+ Create Animation</button>
+        </header>
+
+        <div class="stats-grid">
+          <div class="stat-card"><span class="stat-label">Total Projects</span><strong id="statTotal">0</strong></div>
+          <div class="stat-card"><span class="stat-label">Exported MP4s</span><strong id="statExported">0</strong></div>
+          <div class="stat-card"><span class="stat-label">Render Engine</span><strong id="statEngine" class="accent-cyan">Checking...</strong></div>
+          <div class="stat-card"><span class="stat-label">Owner</span><strong>Shafiul Alam</strong></div>
+        </div>
+
+        <div class="card">
+          <h3>Recent Projects</h3>
+          <div id="recentProjectsList" class="project-grid"></div>
+        </div>
+      </section>
+
+      <!-- Create Animation -->
+      <section id="view-create" class="view">
+        <header class="page-head">
+          <div>
+            <h2>Create Automatic 2D Animation</h2>
+            <p class="muted">Enter your complete story or script, attach voice & optional SRT, then press Generate Animation.</p>
+          </div>
+        </header>
+
+        <div class="create-grid">
+          <div class="card">
+            <div class="field">
+              <label for="projTitle">Project Title</label>
+              <input id="projTitle" type="text" placeholder="e.g., A Student Walks to School / পুরোনো বাড়ির রাত" />
+            </div>
+            <div class="field">
+              <label for="projScript">Complete Story or Script (English or Bangla / বাংলা)</label>
+              <textarea id="projScript" rows="9" placeholder="Write or paste the complete story... Use Speaker: line format for exact character dialogue lip-sync, e.g.&#10;Rafi: Hey Mina, are you ready for school?&#10;Mina: Yes! Let's walk together before the bell rings."></textarea>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="projLang">Language</label>
+                <select id="projLang">
+                  <option value="auto">Auto-detect (EN / BN)</option>
+                  <option value="en">English</option>
+                  <option value="bn">Bangla (বাংলা)</option>
+                  <option value="bn-en">Bilingual</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="projStyle">Animation Style</label>
+                <select id="projStyle">
+                  <option value="CARTOON_2D">2D Cartoon</option>
+                  <option value="STORYBOOK">Storybook Flat</option>
+                  <option value="VILLAGE_DRAMA">Village Drama</option>
+                  <option value="DARK_HORROR">Bangla 2D Horror (Skill.md Mode)</option>
+                  <option value="COMIC_SKETCH">Comic Sketch</option>
+                </select>
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="projRatio">Video Format</label>
+                <select id="projRatio">
+                  <option value="16:9">16:9 Landscape (YouTube)</option>
+                  <option value="9:16">9:16 Vertical (Shorts / Reels)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="projQuality">Quality</label>
+                <select id="projQuality">
+                  <option value="720p">720p HD (Fast)</option>
+                  <option value="1080p">1080p Full HD</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="projFps">Frame Rate</label>
+                <select id="projFps">
+                  <option value="24">24 FPS</option>
+                  <option value="30">30 FPS</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="toggle-row">
+              <label class="checkbox"><input id="projSubs" type="checkbox" checked /> Burn-in Subtitles (EN/বাংলা)</label>
+              <label class="checkbox"><input id="projSfx" type="checkbox" checked /> Auto Ambient SFX (ducked under voice)</label>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Voice Recording & Timing</h3>
+            <p class="muted small">Upload ONE complete voice recording (WAV, MP3, M4A, OGG, AAC). Your original voice is preserved intact.</p>
+
+            <div class="field">
+              <label for="voiceFile">Voice Recording (optional for silent preview)</label>
+              <input id="voiceFile" type="file" accept=".wav,.mp3,.m4a,.ogg,.aac,audio/*" />
+            </div>
+            <div class="field">
+              <label for="srtFile">Optional SRT/VTT Subtitle Timing File</label>
+              <input id="srtFile" type="file" accept=".srt,.vtt" />
+            </div>
+
+            <div class="action-stack">
+              <button id="btnAnalyze" class="btn btn-secondary btn-block" type="button">Preview Cast & Scene Plan</button>
+              <button id="btnGenerate" class="btn btn-primary btn-block" type="button">Generate Animation (MP4)</button>
+            </div>
+
+            <div id="createFeedback" class="alert-info hidden"></div>
+            <div id="analysisPreview" class="preview-box hidden"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Projects -->
+      <section id="view-projects" class="view">
+        <header class="page-head">
+          <div>
+            <h2>My Projects</h2>
+            <p class="muted">Track real generation jobs, preview animated MP4s, inspect storyboard sheets, and download.</p>
+          </div>
+          <button id="btnRefreshProjects" class="btn btn-secondary">Refresh</button>
+        </header>
+        <div id="allProjectsList" class="project-grid"></div>
+      </section>
+
+      <!-- Job Progress / Video Preview Modal Panel -->
+      <section id="view-detail" class="view">
+        <header class="page-head">
+          <div>
+            <button id="btnBackProjects" class="btn btn-secondary btn-sm">← Back to Projects</button>
+            <h2 id="detailTitle" style="margin-top:8px;">Project Detail</h2>
+            <p id="detailMeta" class="muted"></p>
+          </div>
+          <div class="head-actions">
+            <button id="btnRegenerate" class="btn btn-primary">Generate / Re-render MP4</button>
+            <button id="btnDeleteProject" class="btn btn-danger">Delete</button>
+          </div>
+        </header>
+
+        <div id="jobProgressCard" class="card hidden">
+          <div class="progress-head">
+            <strong id="jobStage">Queued</strong>
+            <span id="jobPct">0%</span>
+          </div>
+          <div class="progress-track"><div id="jobBar" class="progress-fill" style="width:0%"></div></div>
+          <p id="jobMessage" class="muted small"></p>
+          <pre id="jobLogs" class="log-box"></pre>
+        </div>
+
+        <div class="detail-grid">
+          <div class="card">
+            <h3>Final MP4 Preview</h3>
+            <div id="videoArea" class="video-wrap">
+              <p class="muted">No rendered MP4 yet. Press Generate to build your animated cartoon.</p>
+            </div>
+            <div id="downloadActions" class="download-row hidden">
+              <a id="linkDownloadMp4" class="btn btn-primary" href="#" download>Download MP4</a>
+              <a id="linkDownloadJson" class="btn btn-secondary" href="#" download>Scene JSON</a>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Storyboard & Quality Report</h3>
+            <div id="boardArea" class="board-wrap">
+              <p class="muted small">Contact sheet preview appears after rendering.</p>
+            </div>
+            <div id="qcArea" class="qc-box"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Extracted Character Cast (Consistent Identity Locks)</h3>
+          <div id="castList" class="cast-grid"></div>
+        </div>
+      </section>
+
+      <!-- Downloads / Help / Privacy -->
+      <section id="view-downloads" class="view">
+        <header class="page-head">
+          <div>
+            <h2>Android App, Privacy & Support</h2>
+            <p class="muted">AniForge — Turn Stories Into Animation. Created by Shafiul Alam.</p>
+          </div>
+        </header>
+        <div class="detail-grid">
+          <div class="card">
+            <h3>Android APK Distribution</h3>
+            <p id="apkStatusText" class="muted">Checking release status...</p>
+            <ul class="info-list">
+              <li>Package ID: <code>com.aniforge.app</code></li>
+              <li>Requires Android 8.0 (API 26) or newer</li>
+              <li>Connects directly to your AniForge backend server</li>
+              <li>Source-code ZIP is NOT an APK; signed APK requires a JDK + release keystore</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Data Privacy & Processing Disclosure</h3>
+            <p id="privacyText" class="muted"></p>
+            <ul class="info-list">
+              <li>Authentication: PBKDF2-SHA256 salted password hashes & expiring bearer tokens</li>
+              <li>Project Isolation: Every user can access only their own projects, uploads, and videos</li>
+              <li>Original Voice: Never replaced by AI TTS; subtle synthesized SFX duck underneath</li>
+              <li>Bengali Typography: Shaped via HarfBuzz with Kalpurush / Nirmala UI / Noto Sans Bengali</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Owner Admin Panel -->
+      <section id="view-admin" class="view">
+        <header class="page-head">
+          <div>
+            <h2>Owner Administration Panel</h2>
+            <p class="muted">Verified server-side owner access for Shafiul Alam.</p>
+          </div>
+          <button id="btnRefreshAdmin" class="btn btn-secondary">Refresh Stats</button>
+        </header>
+
+        <div class="stats-grid" id="adminStats"></div>
+
+        <div class="card">
+          <h3>Shareable Studio Link (For Friends & Users)</h3>
+          <p class="muted small">Anyone with your public link can click <strong>Create Account</strong>, log in with their own isolated account, and generate animated MP4s.</p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+            <input id="shareLinkBox" type="text" readonly style="flex:1;min-width:220px;background:#0a0a0e;border:1px solid #343449;color:#f4f4f8;padding:10px 12px;border-radius:10px;" />
+            <button id="btnCopyShareLink" class="btn btn-primary btn-sm" type="button">Copy Link</button>
+          </div>
+          <p id="shareLinkHint" class="muted small" style="margin-top:8px;"></p>
+        </div>
+
+        <div class="detail-grid">
+          <div class="card">
+            <h3>Users</h3>
+            <div id="adminUsers" class="table-wrap"></div>
+          </div>
+          <div class="card">
+            <h3>Global Settings & AI Story Director</h3>
+            <div class="field">
+              <label for="aiBaseUrl">AI API Base URL (Optional — Gemini/OpenAI/Groq)</label>
+              <input id="aiBaseUrl" type="text" placeholder="https://generativelanguage.googleapis.com/v1beta/openai" />
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="aiModel">Model Name</label>
+                <input id="aiModel" type="text" placeholder="gemini-2.0-flash" />
+              </div>
+              <div class="field">
+                <label for="aiApiKey">API Key (Stored Server-Side Only)</label>
+                <input id="aiApiKey" type="password" placeholder="Leave blank to keep existing" />
+              </div>
+            </div>
+            <label class="checkbox" style="margin-bottom:10px;"><input id="aiEnabled" type="checkbox" /> Enable AI LLM Director for Any Story</label>
+            <button id="btnSaveAi" class="btn btn-primary btn-sm" type="button">Save AI Config</button>
+            <div id="aiStatusMsg" class="muted small" style="margin-top:8px;"></div>
+            <div id="adminSettings" class="settings-form" style="margin-top:12px;"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Generation Jobs & System Logs</h3>
+          <div id="adminJobs" class="table-wrap"></div>
+          <pre id="adminLogs" class="log-box" style="margin-top:12px;"></pre>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

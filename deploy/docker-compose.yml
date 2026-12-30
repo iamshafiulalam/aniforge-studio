@@ -1,0 +1,20 @@
+services:
+  aniforge:
+    build:
+      context: ..
+      dockerfile: backend/Dockerfile
+    container_name: aniforge-studio
+    ports:
+      - "8090:8090"
+    environment:
+      - ANIFORGE_HOST=0.0.0.0
+      - ANIFORGE_PORT=8090
+      - ANIFORGE_OWNER_EMAIL=${ANIFORGE_OWNER_EMAIL:-owner@aniforge.local}
+      - ANIFORGE_OWNER_PASSWORD=${ANIFORGE_OWNER_PASSWORD:-ChangeMeBeforeDeploy!2026}
+      - ANIFORGE_MAX_UPLOAD_MB=250
+    volumes:
+      - aniforge-data:/app/data
+    restart: unless-stopped
+
+volumes:
+  aniforge-data:
