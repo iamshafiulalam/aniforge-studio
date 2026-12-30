@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>AniForge 2D Renderer</title>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #0f0f14;
+      overflow: hidden;
+    }
+    canvas {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="stage"></canvas>
+  <script src="scene_data.js"></script>
+  <script src="core.js"></script>
+  <script src="props.js"></script>
+  <script src="characters.js"></script>
+  <script src="backgrounds.js"></script>
+  <script src="world_gen.js"></script>
+  <script src="fx.js"></script>
+  <script src="animator.js"></script>
+  <script>
+    if (window.SCENE_PACKAGE) {
+      window.AF_ANIM.loadPackage(window.SCENE_PACKAGE);
+      window.AF_ANIM.renderFrame(0);
+    }
+    window.__ANIFORGE_READY = true;
+  </script>
+</body>
+</html>
