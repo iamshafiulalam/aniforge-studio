@@ -1,0 +1,13 @@
+data/
+app/
+gradle/
+.gradle/
+.git/
+__pycache__/
+*.pyc
+*.apk
+*.jks
+*.mp4
+*.wav
+*.jpg
+Start-*.bat

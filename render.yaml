@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: aniforge-studio
+    env: docker
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: .
+    plan: starter
+    healthCheckPath: /api/health
+    envVars:
+      - key: ANIFORGE_HOST
+        value: 0.0.0.0
+      - key: ANIFORGE_PORT
+        value: "8090"
+      - key: ANIFORGE_OWNER_EMAIL
+        sync: false
+      - key: ANIFORGE_OWNER_PASSWORD
+        sync: false
+      - key: ANIFORGE_MAX_UPLOAD_MB
+        value: "250"
+    disk:
+      name: aniforge-data
+      mountPath: /app/data
+      sizeGB: 10
